@@ -10,6 +10,7 @@ import InfoSectionCard from "@/components/admin/InfoSectionCard";
 import InfoRow from "@/components/admin/InfoRow";
 import InlineEntryForm from "@/components/admin/InlineEntryForm";
 import TextField from "@/components/admin/TextField";
+import TextAreaField from "@/components/admin/TextAreaField";
 import ImageDropzone from "@/components/admin/ImageDropzone";
 import AdminButton from "@/components/admin/AdminButton";
 import { useAdminStore } from "@/context/adminStore";
@@ -131,6 +132,7 @@ export default function AdminInformationPage() {
   const [heroForm, setHeroForm] = useState({
     kicker: hero.kicker,
     title: hero.title,
+    description: hero.description,
     imageUrl: hero.imageUrl,
   });
   const [heroErrors, setHeroErrors] = useState<ValidationErrors>({});
@@ -169,7 +171,12 @@ export default function AdminInformationPage() {
   }, []);
 
   useEffect(() => {
-    setHeroForm({ kicker: hero.kicker, title: hero.title, imageUrl: hero.imageUrl });
+    setHeroForm({
+      kicker: hero.kicker,
+      title: hero.title,
+      description: hero.description,
+      imageUrl: hero.imageUrl,
+    });
   }, [hero]);
 
   useEffect(() => {
@@ -195,7 +202,7 @@ export default function AdminInformationPage() {
   };
 
   const handleHeroFieldChange = (
-    field: "kicker" | "title" | "imageUrl",
+    field: "kicker" | "title" | "description" | "imageUrl",
     value: string,
   ) => {
     const next = { ...heroForm, [field]: value };
@@ -254,6 +261,17 @@ export default function AdminInformationPage() {
                       error={heroErrors.title}
                       onChange={(e) =>
                         handleHeroFieldChange("title", e.target.value)
+                      }
+                    />
+                  </div>
+                  <div className="pt-5">
+                    <TextAreaField
+                      label="Descripción"
+                      placeholder="Ej: Perfumes árabes originales y body splash..."
+                      value={heroForm.description}
+                      error={heroErrors.description}
+                      onChange={(e) =>
+                        handleHeroFieldChange("description", e.target.value)
                       }
                     />
                   </div>

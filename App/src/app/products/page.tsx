@@ -61,7 +61,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     redirect("/");
   }
 
-  const navCategories = await prisma.category.findMany({ orderBy: { name: "asc" } });
+  const navCategories = await prisma.category.findMany({ orderBy: [{ displayOrder: "asc" }, { name: "asc" }] });
   const navbarCategories = navCategories.map((c) => ({
     label: c.name,
     href: `/products?categoryId=${c.id}`,

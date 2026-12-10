@@ -60,7 +60,7 @@ export default async function NosotrosPage() {
       where: { visible: true },
       orderBy: { displayOrder: "asc" },
     }),
-    prisma.category.findMany({ orderBy: { name: "asc" } }),
+    prisma.category.findMany({ orderBy: [{ displayOrder: "asc" }, { name: "asc" }] }),
   ]);
   const navbarCategories = navCategories.map((c) => ({
     label: c.name,

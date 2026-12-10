@@ -82,7 +82,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     prisma.contact.findFirst({
       where: { isPrimary: true },
     }),
-    prisma.category.findMany({ orderBy: { name: "asc" } }),
+    prisma.category.findMany({ orderBy: [{ displayOrder: "asc" }, { name: "asc" }] }),
   ]);
 
   if (!product) notFound();

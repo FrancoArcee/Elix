@@ -9,7 +9,7 @@ export type PublicDataTag =
   | "public-contacts";
 
 export const getPublicCategories = unstable_cache(
-  () => prisma.category.findMany({ orderBy: { name: "asc" } }),
+  () => prisma.category.findMany({ orderBy: [{ displayOrder: "asc" }, { name: "asc" }] }),
   ["public-categories"],
   { revalidate: 300, tags: ["public-categories"] },
 );

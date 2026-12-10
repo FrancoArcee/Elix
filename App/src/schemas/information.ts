@@ -9,6 +9,10 @@ export const heroSchema = z.object({
     .string()
     .trim()
     .min(3, "El título debe tener al menos 3 caracteres"),
+  description: z
+    .string()
+    .trim()
+    .min(3, "La descripción debe tener al menos 3 caracteres"),
   imageUrl: z
     .string()
     .trim()

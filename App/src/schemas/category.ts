@@ -20,3 +20,10 @@ export const categorySchema = z.object({
 
 export const categoryUpdateSchema = categorySchema.partial();
 
+export const categoryReorderSchema = z.object({
+  orderedIds: z
+    .array(z.string().trim().min(1))
+    .min(1, "Se requiere al menos una categoría")
+    .refine((ids) => new Set(ids).size === ids.length, "Hay categorías duplicadas"),
+});
+

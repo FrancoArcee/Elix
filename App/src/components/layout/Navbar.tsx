@@ -179,7 +179,7 @@ export default function Navbar({
           ELIX
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 md:ml-4 md:flex">
           {navItems.map((item) => (
             <Link
               key={item.label}

@@ -45,6 +45,15 @@ export async function updateCategory(
   return res.json()
 }
 
+export async function reorderCategories(orderedIds: string[]): Promise<void> {
+  const res = await fetchAdmin('/api/admin/categories/reorder', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orderedIds }),
+  })
+  if (!res.ok) throw new Error('Failed to reorder categories')
+}
+
 export async function deleteCategory(id: string): Promise<void> {
   const res = await fetchAdmin(`/api/admin/categories/${id}`, {
     method: 'DELETE',

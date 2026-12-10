@@ -13,6 +13,7 @@ import * as featuredService from "@/services/featured";
 export type HeroContent = {
   kicker: string;
   title: string;
+  description: string;
   imageUrl: string;
 };
 
@@ -197,6 +198,7 @@ type AdminState = {
   addCategory: (data: Omit<AdminCategory, "id">) => Promise<void>;
   updateCategory: (id: string, data: Partial<AdminCategory>) => Promise<void>;
   removeCategory: (id: string) => Promise<void>;
+  moveCategory: (id: string, direction: "up" | "down") => Promise<void>;
   fetchOffers: () => Promise<void>;
   addOffer: (data: Omit<Offer, "id" | "active"> & { active?: boolean }) => Promise<void>;
   updateOffer: (id: string, data: Partial<Offer>) => Promise<void>;
@@ -223,6 +225,7 @@ export const useAdminStore = create<AdminState>((set, get) => ({
   hero: {
     kicker: "",
     title: "",
+    description: "",
     imageUrl: "",
   },
   aboutSections: [],
@@ -246,7 +249,12 @@ export const useAdminStore = create<AdminState>((set, get) => ({
 
       set({
         hero: heroData
-          ? { kicker: heroData.kicker, title: heroData.title, imageUrl: heroData.imageUrl }
+          ? {
+              kicker: heroData.kicker,
+              title: heroData.title,
+              description: heroData.description,
+              imageUrl: heroData.imageUrl,
+            }
           : get().hero,
         aboutSections: infoData.map((s) => ({
           id: s.id,
@@ -662,6 +670,27 @@ export const useAdminStore = create<AdminState>((set, get) => ({
           category.id === id ? { ...category, ...data } : category,
         ),
       }));
+    });
+  },
+
+  moveCategory: async (id, direction) => {
+    await withAuth(set)(async () => {
+      const previous = get().categories;
+      const currentIndex = previous.findIndex((c) => c.id === id);
+      const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+      if (currentIndex === -1 || targetIndex < 0 || targetIndex >= previous.length) return;
+
+      const reordered = [...previous];
+      const [removed] = reordered.splice(currentIndex, 1);
+      reordered.splice(targetIndex, 0, removed);
+
+      set({ categories: reordered });
+      try {
+        await categoryService.reorderCategories(reordered.map((c) => c.id));
+      } catch (error) {
+        set({ categories: previous });
+        throw error;
+      }
     });
   },
 
