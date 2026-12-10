@@ -16,7 +16,7 @@ export async function PUT(request: Request) {
     return validation.response
   }
 
-  const { kicker, title, imageUrl } = validation.data
+  const { kicker, title, description, imageUrl } = validation.data
 
   const existing = await prisma.hero.findFirst()
 
@@ -24,11 +24,11 @@ export async function PUT(request: Request) {
   if (existing) {
     hero = await prisma.hero.update({
       where: { id: existing.id },
-      data: { kicker, title, imageUrl },
+      data: { kicker, title, description, imageUrl },
     })
   } else {
     hero = await prisma.hero.create({
-      data: { kicker, title, imageUrl },
+      data: { kicker, title, description, imageUrl },
     })
   }
 

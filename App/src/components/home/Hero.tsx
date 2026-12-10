@@ -34,8 +34,7 @@ export default function Hero({ hero }: HeroProps) {
         </h1>
 
         <p className="mt-5 max-w-[340px] text-[14px] leading-[22.75px] text-white/60 md:mt-7 md:max-w-[460px] md:text-muted">
-          Perfumes árabes originales y body splash de las marcas más exclusivas
-          de Oriente Medio, directo a tu puerta.
+          {hero.description}
         </p>
 
         <div className="mt-9 flex w-full flex-col gap-3 md:mt-10 md:w-auto md:flex-row">

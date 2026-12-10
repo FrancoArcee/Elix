@@ -12,7 +12,7 @@ export async function GET() {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const categories = await prisma.category.findMany({
-    orderBy: { name: 'asc' },
+    orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
   })
 
   return NextResponse.json(
@@ -38,9 +38,12 @@ export async function POST(request: Request) {
 
   const { name, color, urlImage, description } = validation.data
 
+  const last = await prisma.category.aggregate({ _max: { displayOrder: true } })
+
   const category = await prisma.category.create({
     data: {
       name,
+      displayOrder: (last._max.displayOrder ?? -1) + 1,
       color: hexToInt(color),
       urlImage: urlImage || null,
       description,

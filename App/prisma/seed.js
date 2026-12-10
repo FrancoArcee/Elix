@@ -128,6 +128,7 @@ async function seedHero() {
       id: `hero_${randomUUID()}`,
       kicker: "Nueva colección — 2026",
       title: "Descubrí el arte de las fragancias árabes.",
+      description: "Perfumes árabes originales y body splash de las marcas más exclusivas de Oriente Medio, directo a tu puerta.",
       imageUrl: "/images/hero-coleccion.png",
     },
   })
@@ -230,6 +231,7 @@ async function seedCategories() {
         color: 0xf2f1ee,
         urlImage: "/images/cat-perfumes-arabes.png",
         description: "Oud, ámbar, resinas y especias de Oriente Medio",
+        displayOrder: 1,
       },
       {
         id: `cat_${randomUUID()}`,
@@ -237,6 +239,7 @@ async function seedCategories() {
         color: 0xede8e3,
         urlImage: "/images/cat-body-splash.png",
         description: "Frescura cotidiana con fragancias irresistibles",
+        displayOrder: 0,
       },
     ],
   })

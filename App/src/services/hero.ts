@@ -4,6 +4,7 @@ export interface HeroData {
   id: string
   kicker: string
   title: string
+  description: string
   imageUrl: string
 }
 

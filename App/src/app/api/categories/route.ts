@@ -4,7 +4,7 @@ import { intToHex } from '@/lib/colors'
 
 export async function GET() {
   const categories = await prisma.category.findMany({
-    orderBy: { name: 'asc' },
+    orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
   })
 
   return NextResponse.json(
